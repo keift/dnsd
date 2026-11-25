@@ -180,13 +180,13 @@ while true; do
 
   if [ "${switch}" = "dns_over_tls" ]; then
     tee /etc/systemd/resolved.conf &> /dev/null << EOF
-# This file is managed by DNSD, which was developed by Keift.
+# This file is maintained by DNSD, which was developed by Keift.
 #
 # This tool constantly checks your systemd-resolved. It always forces DNS-over-TLS.
 # However, if DNS-over-TLS access is blocked on your network, it starts using the DNSCrypt protocol.
 # But if that also fails, it fallsbacks to your local DNS.
 #
-# If you wish to take ownership of this file, you can disable or completely remove DNSD.
+# If you wish to take ownership of this file, you can disable or completely uninstall DNSD.
 #
 # Enable: systemctl enable --now dnsd
 # Disable: systemctl disable --now dnsd
@@ -255,13 +255,13 @@ EOF
     mkdir -p /var/cache/dnscrypt-proxy &> /dev/null
 
     tee "${dnscrypt_config}" &> /dev/null << EOF
-# This file is managed by DNSD, which was developed by Keift.
+# This file is maintained by DNSD, which was developed by Keift.
 #
 # This tool constantly checks your systemd-resolved. It always forces DNS-over-TLS.
 # However, if DNS-over-TLS access is blocked on your network, it starts using the DNSCrypt protocol.
 # But if that also fails, it fallsbacks to your local DNS.
 #
-# If you wish to take ownership of this file, you can disable or completely remove DNSD.
+# If you wish to take ownership of this file, you can disable or completely uninstall DNSD.
 #
 # Enable: systemctl enable --now dnsd
 # Disable: systemctl disable --now dnsd
@@ -298,13 +298,13 @@ EOF
     fi
 
     tee /etc/systemd/resolved.conf &> /dev/null << EOF
-# This file is managed by DNSD, which was developed by Keift.
+# This file is maintained by DNSD, which was developed by Keift.
 #
 # This tool constantly checks your systemd-resolved. It always forces DNS-over-TLS.
 # However, if DNS-over-TLS access is blocked on your network, it starts using the DNSCrypt protocol.
 # But if that also fails, it fallsbacks to your local DNS.
 #
-# If you wish to take ownership of this file, you can disable or completely remove DNSD.
+# If you wish to take ownership of this file, you can disable or completely uninstall DNSD.
 #
 # Enable: systemctl enable --now dnsd
 # Disable: systemctl disable --now dnsd
