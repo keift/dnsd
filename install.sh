@@ -180,36 +180,15 @@ echo -e "  ${legible}Downloading DNSD...${reset}"
 systemctl disable dnsd &> "${log_redirects}"
 systemctl stop dnsd &> "${log_redirects}"
 
-systemctl disable dnsd-update &> "${log_redirects}"
-systemctl stop dnsd-update &> "${log_redirects}"
-
-systemctl disable dnsd-update.timer &> "${log_redirects}"
-systemctl stop dnsd-update.timer &> "${log_redirects}"
-
 rm -f /etc/systemd/system/dnsd.service &> "${log_redirects}"
-
-rm -f /etc/systemd/system/dnsd-update.service &> "${log_redirects}"
-rm -f /etc/systemd/system/dnsd-update.timer &> "${log_redirects}"
 
 rm -rf /opt/dnsd &> "${log_redirects}"
 
 mkdir -p /opt/dnsd/bin &> "${log_redirects}"
 
 curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/src/bin/dnsd.sh > /opt/dnsd/bin/dnsd.sh 2> "${log_redirects}"
-curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/src/bin/dnsd.sh.sig > /opt/dnsd/bin/dnsd.sh.sig 2> "${log_redirects}"
 
 chmod +x /opt/dnsd/bin/dnsd.sh &> "${log_redirects}"
-
-if [ "${updates}" = true ]; then
-  curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/src/bin/dnsd_update.sh > /opt/dnsd/bin/dnsd_update.sh 2> "${log_redirects}"
-  curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/src/bin/dnsd_update.sh.sig > /opt/dnsd/bin/dnsd_update.sh.sig 2> "${log_redirects}"
-
-  chmod +x /opt/dnsd/bin/dnsd_update.sh &> "${log_redirects}"
-fi
-
-mkdir -p /opt/dnsd/sign &> "${log_redirects}"
-
-curl -fsSL https://raw.github.com/keift/dnsd/refs/heads/main/src/sign/ssh > /opt/dnsd/sign/ssh 2> "${log_redirects}"
 
 echo -e "  ${legible}Installing DNSD...${reset}"
 
@@ -229,38 +208,6 @@ EOF
 
 systemctl enable dnsd &> "${log_redirects}"
 systemctl start dnsd &> "${log_redirects}"
-
-if [ "${updates}" = true ]; then
-  tee /etc/systemd/system/dnsd-update.service &> /dev/null << EOF
-[Unit]
-Description=DNSD update
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/opt/dnsd/bin/dnsd_update.sh
-EOF
-
-  tee /etc/systemd/system/dnsd-update.timer &> /dev/null << EOF
-[Unit]
-Description=DNSD update
-
-[Timer]
-OnCalendar=daily
-RandomizedDelaySec=1h
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-EOF
-
-  systemctl enable dnsd-update &> "${log_redirects}"
-  systemctl start dnsd-update &> "${log_redirects}"
-
-  systemctl enable dnsd-update.timer &> "${log_redirects}"
-  systemctl start dnsd-update.timer &> "${log_redirects}"
-fi
 
 echo -e "  ${legible}DNSD was successfully installed.${reset}"
 
