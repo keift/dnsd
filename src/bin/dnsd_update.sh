@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# The update service has been discontinued. In existing user installations, the update service will be disabled automatically.
+# The update service has been discontinued. In existing user installations, the update service will terminate itself.
 
 systemctl disable dnsd-update &> /dev/null
 systemctl disable --now dnsd-update.timer &> /dev/null
