@@ -122,9 +122,9 @@ chattr -i /etc/resolv.conf &> /dev/null
 
 [ -d /etc/systemd/resolved.conf.d ] && mv -f /etc/systemd/resolved.conf.d /etc/systemd/resolved.conf.d.bak-$(date +%Y%m%d_%H%M%S_%3N) &> /dev/null
 
-mkdir -p /opt/dnsd/state &> /dev/null
+mkdir -p /opt/dnsd/var &> /dev/null
 
-strategy=$(cat /opt/dnsd/state/strategy 2> /dev/null || echo "none")
+strategy=$(cat /opt/dnsd/var/strategy 2> /dev/null || echo "none")
 
 if [ "${strategy}" = "none" ]; then
   echo "No strategy is currently being used."
@@ -172,7 +172,7 @@ while true; do
 
   strategy="local"
 
-  echo "${strategy}" > /opt/dnsd/state/strategy 2> /dev/null
+  echo "${strategy}" > /opt/dnsd/var/strategy 2> /dev/null
 
   tee /etc/systemd/resolved.conf &> /dev/null <<< ""
 
@@ -331,7 +331,7 @@ EOF
 
   strategy="${switch}"
 
-  echo "${strategy}" > /opt/dnsd/state/strategy 2> /dev/null
+  echo "${strategy}" > /opt/dnsd/var/strategy 2> /dev/null
 
   echo "Successfully switched to \"${switch}\" strategy."
 
