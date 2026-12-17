@@ -1,6 +1,6 @@
 # DNSD
 
-_Maintain your systemd-resolved._
+Maintain your systemd-resolved.
 
 ## About
 
