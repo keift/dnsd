@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "sign": "./scripts/sign.sh",
     "prettier": "prettier --write ./"
   },
   "dependencies": {
